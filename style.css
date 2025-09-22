@@ -405,6 +405,20 @@ body {
     overflow: hidden;
 }
 
+.category-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.instagram-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
 .placeholder-image {
     width: 100%;
     height: 100%;
@@ -859,6 +873,94 @@ a:focus {
     .instagram-item:hover {
         transform: none;
     }
+}
+
+/* Category Pages Styles */
+.category-hero {
+    background: linear-gradient(135deg, var(--secondary-beige) 0%, var(--neutral-light) 100%);
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+}
+
+.category-hero-content h1 {
+    font-size: 2.5rem;
+    font-weight: var(--font-weight-light);
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+.category-hero-content p {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.breadcrumb {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.breadcrumb a {
+    color: var(--primary-rose);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.category-products {
+    padding: var(--spacing-xxl) 0;
+}
+
+.products-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.products-header h2 {
+    font-size: 2rem;
+    font-weight: var(--font-weight-light);
+    margin-bottom: var(--spacing-sm);
+}
+
+.products-count {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.logo a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.shop-now-btn {
+    background: var(--secondary-beige);
+    border: 1px solid var(--primary-rose);
+    color: var(--primary-rose);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    display: inline-block;
+    font-weight: var(--font-weight-medium);
+    transition: var(--transition);
+}
+
+.shop-now-btn:hover {
+    background: var(--primary-rose);
+    color: var(--white);
+}
+
+/* Product Images */
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
 }
 
 /* Animation for cart count */

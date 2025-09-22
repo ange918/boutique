@@ -20,21 +20,21 @@ const state = {
             name: "Perruque Blonde Naturelle",
             price: 89.99,
             category: "perruques",
-            image: "gradient(45deg, #f8e8e5, #f5d7d3)"
+            image: "attached_assets/stock_images/women_wigs_hair_natu_e7902c49.jpg"
         },
         {
             id: 2,
             name: "Perruque Bouclée Châtain",
             price: 95.99,
             category: "perruques",
-            image: "gradient(45deg, #f2c2c4, #e8d5d3)"
+            image: "attached_assets/stock_images/women_wigs_hair_natu_ee7d4ec9.jpg"
         },
         {
             id: 3,
             name: "Perruque Lisse Noire",
             price: 79.99,
             category: "perruques",
-            image: "gradient(45deg, #f0c4c0, #f8e8e5)"
+            image: "attached_assets/stock_images/women_wigs_hair_natu_52f3aaa1.jpg"
         },
         // Sacs
         {
@@ -42,21 +42,21 @@ const state = {
             name: "Sac à Main Cuir Rose",
             price: 149.99,
             category: "sacs",
-            image: "gradient(45deg, #f5d7d3, #f2c2c4)"
+            image: "attached_assets/stock_images/women_handbags_purse_4ebcf706.jpg"
         },
         {
             id: 5,
             name: "Pochette Soirée Beige",
             price: 69.99,
             category: "sacs",
-            image: "gradient(45deg, #f8e8e5, #f0c4c0)"
+            image: "attached_assets/stock_images/women_handbags_purse_0d1d9e19.jpg"
         },
         {
             id: 6,
             name: "Sac Bandoulière Élégant",
             price: 119.99,
             category: "sacs",
-            image: "gradient(45deg, #e8d5d3, #f5d7d3)"
+            image: "attached_assets/stock_images/women_handbags_purse_468347f3.jpg"
         },
         // Vêtements
         {
@@ -64,21 +64,21 @@ const state = {
             name: "Robe Fluide Femme",
             price: 59.99,
             category: "vetements",
-            image: "gradient(45deg, #f2c2c4, #f8e8e5)"
+            image: "attached_assets/stock_images/women_clothing_fashi_0a8a0768.jpg"
         },
         {
             id: 8,
             name: "Ensemble Enfant Rose",
             price: 39.99,
             category: "vetements",
-            image: "gradient(45deg, #f0c4c0, #f5d7d3)"
+            image: "attached_assets/stock_images/women_clothing_fashi_7822d4b4.jpg"
         },
         {
             id: 9,
             name: "Blouse Femme Chic",
             price: 45.99,
             category: "vetements",
-            image: "gradient(45deg, #f8e8e5, #e8d5d3)"
+            image: "attached_assets/stock_images/women_clothing_fashi_8af03b28.jpg"
         }
     ],
     currentFilter: 'all'
@@ -96,9 +96,18 @@ document.addEventListener('DOMContentLoaded', function() {
  */
 function initializeApp() {
     setupEventListeners();
+    
+    // Charger le panier depuis le localStorage en premier
+    loadCartFromStorage();
+    
+    // Déterminer quelle catégorie afficher selon la page
+    if (window.CURRENT_CATEGORY) {
+        state.currentFilter = window.CURRENT_CATEGORY;
+    }
+    
     renderProducts();
     updateCartDisplay();
-    loadCartFromStorage();
+    updateProductCount();
 }
 
 /**
@@ -309,9 +318,7 @@ function renderProducts() {
     productsGrid.innerHTML = filteredProducts.map(product => `
         <div class="product-card">
             <div class="product-image">
-                <div class="placeholder-image" style="background: linear-${product.image};">
-                    <span>${product.name}</span>
-                </div>
+                <img src="${product.image}" alt="${product.name}" loading="lazy">
             </div>
             <div class="product-info">
                 <h3 class="product-name">${product.name}</h3>
@@ -330,11 +337,25 @@ function renderProducts() {
 function filterProducts(category) {
     state.currentFilter = category;
     renderProducts();
+    updateProductCount();
     
     // Faire défiler vers la section des produits
-    const productsSection = document.querySelector('.featured-products');
+    const productsSection = document.querySelector('.featured-products, .category-products');
     if (productsSection) {
         productsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+/**
+ * Mettre à jour le compteur de produits
+ */
+function updateProductCount() {
+    const productCountEl = document.getElementById('product-count');
+    if (productCountEl) {
+        const filteredProducts = state.currentFilter === 'all' 
+            ? state.products 
+            : state.products.filter(product => product.category === state.currentFilter);
+        productCountEl.textContent = filteredProducts.length;
     }
 }
 
